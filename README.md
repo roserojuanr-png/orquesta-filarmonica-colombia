@@ -11,4 +11,4 @@ Sitio web oficial de la Orquesta Filarmónica de Colombia, fundada y dirigida po
 - Estilos: `styles.css`
 - Fotos: carpeta `img/`
 
-Versión 1.0.1
+Versión 1.0.2
