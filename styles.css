@@ -93,7 +93,8 @@ em { font-style: italic; }
 .prods li { font-family: var(--serif); font-size: 1.5rem; padding: 10px 0; border-bottom: 1px solid #ddd3c2; }
 .prods span { display: block; font-family: var(--sans); font-size: .85rem; color: var(--muted); }
 
-.wide-photo { height: 46vw; max-height: 540px; min-height: 300px; background: url("img/concierto-aire-libre.jpg") center 30% / cover no-repeat; filter: grayscale(1) contrast(1.1); }
+.wide-photo { margin: 0; background: var(--black); padding: 80px 6vw; }
+.wide-photo img { max-width: 960px; margin: 0 auto; }
 
 .orchestra .lede, .bio .lede { font-family: var(--serif); font-size: 1.45rem; line-height: 1.5; color: #1d1a16; font-weight: 400; }
 .aside { border-left: 1px solid var(--gold); padding-left: 20px; color: #5a5348; font-size: .95rem; }
@@ -122,7 +123,7 @@ em { font-style: italic; }
 
 /* Contact */
 .contact { background: var(--paper); }
-.mail { font-family: var(--serif); font-size: 1.8rem; margin: 10px 0; }
+.mail { font-family: var(--serif); font-size: clamp(1rem, 4.6vw, 1.8rem); margin: 10px 0; overflow-wrap: anywhere; }
 .small { color: var(--muted); font-size: .9rem; letter-spacing: .1em; }
 mark.ph { background: #f3e6c4; color: #5c4510; padding: 0 6px; }
 
@@ -136,6 +137,7 @@ mark.ph { background: #f3e6c4; color: #5c4510; padding: 0 6px; }
 
 /* Responsive */
 @media (max-width: 900px) {
+  .wide-photo { padding: 40px 0; }
   body { font-size: 16px; }
   .menu-btn { display: block; }
   .nav nav { position: fixed; inset: 0; background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: -1; }
