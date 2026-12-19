@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1.0.3">
+<link rel="stylesheet" href="styles.css?v=1.1.0">
 </head>
 <body>
 
@@ -19,6 +19,7 @@
   <button class="menu-btn" aria-label="Menú" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span></button>
   <nav>
     <a href="#orquesta">La Orquesta</a>
+    <a href="#videos">Videos</a>
     <a href="#discos">Discos</a>
     <a href="#biografia">El Maestro</a>
     <a href="#obra">Obra</a>
@@ -60,6 +61,44 @@
   <div class="stat reveal"><span class="num">2010</span><span class="cap">Fundación, hacia 2010-2011</span></div>
   <div class="stat reveal"><span class="num">50</span><span class="cap">Músicos en concierto</span></div>
   <div class="stat reveal"><span class="num">80–85</span><span class="cap">Músicos en grabaciones</span></div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="section videos">
+  <div class="wrap">
+    <p class="label reveal">Videos</p>
+    <h2 class="reveal">Esta es la Orquesta Filarmónica <em>de Colombia</em></h2>
+      <article class="video featured reveal">
+        <div class="frame"><video controls preload="none" playsinline poster="img/videos/maestro-raul-rosero-polo.jpg"><source src="videos/maestro-raul-rosero-polo.mp4" type="video/mp4"></video></div>
+        <div class="meta"><span class="vnum">01</span><div><h3>Maestro Raúl Rosero Polo</h3><p>Fundador y director</p></div></div>
+      </article>
+    <div class="video-grid">
+      <article class="video reveal">
+        <div class="frame"><video controls preload="none" playsinline poster="img/videos/himno-nacional-de-colombia.jpg"><source src="videos/himno-nacional-de-colombia.mp4" type="video/mp4"></video></div>
+        <div class="meta"><span class="vnum">02</span><div><h3>Himno Nacional de Colombia</h3><p>Orquesta Filarmónica de Colombia</p></div></div>
+      </article>
+      <article class="video soon reveal">
+        <div class="frame placeholder"><span>Próximamente</span></div>
+        <div class="meta"><span class="vnum">03</span><div><h3>Fantasía Tropical</h3><p>Orquesta Filarmónica de Colombia</p></div></div>
+      </article>
+      <article class="video soon reveal">
+        <div class="frame placeholder"><span>Próximamente</span></div>
+        <div class="meta"><span class="vnum">04</span><div><h3>Obsesión</h3><p>Peter Manjarrés y Sergio Amaris</p></div></div>
+      </article>
+      <article class="video reveal">
+        <div class="frame"><video controls preload="none" playsinline poster="img/videos/rafael-manjarrez-senora.jpg"><source src="videos/rafael-manjarrez-senora.mp4" type="video/mp4"></video></div>
+        <div class="meta"><span class="vnum">05</span><div><h3>Señora</h3><p>Rafael Manjarrez</p></div></div>
+      </article>
+      <article class="video soon reveal">
+        <div class="frame placeholder"><span>Próximamente</span></div>
+        <div class="meta"><span class="vnum">06</span><div><h3>Sombra Perdida</h3><p>Rita Fernández</p></div></div>
+      </article>
+      <article class="video reveal">
+        <div class="frame"><video controls preload="none" playsinline poster="img/videos/roberto-calderon-luna-sanjuanera.jpg"><source src="videos/roberto-calderon-luna-sanjuanera.mp4" type="video/mp4"></video></div>
+        <div class="meta"><span class="vnum">07</span><div><h3>Luna Sanjuanera</h3><p>Roberto Calderón</p></div></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- DISCOS -->
@@ -165,6 +204,8 @@
   addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60), {passive: true});
   document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  const vids = document.querySelectorAll('.videos video');
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
